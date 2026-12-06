@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from cloudinary.models import CloudinaryField
 
 
 class Post(models.Model):
@@ -21,6 +22,8 @@ class Profile(models.Model):
         on_delete=models.CASCADE
     )
     bio = models.TextField(max_length=300, blank=True)
+
+    avatar = CloudinaryField('image', blank=True, null=True)
 
     following = models.ManyToManyField(
         'self', symmetrical=False, related_name='followers', blank=True
@@ -44,3 +47,11 @@ class Comment(models.Model):
 
     def __str__(self):
         return self.content
+
+class PostImage(models.Model):
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name='images'
+    )
+    image = CloudinaryField('image')

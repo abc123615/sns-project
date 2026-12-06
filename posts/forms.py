@@ -1,6 +1,23 @@
 from django import forms
 from .models import Post, Profile, Comment
 
+class MultipleImageInput(forms.ClearableFileInput):
+    allow_multiple_selected = True
+
+
+class MultipleImageField(forms.ImageField):
+    widget = MultipleImageInput
+
+    def clean(self, data, initial=None):
+        if not data:
+            return []
+
+        single_clean = super().clean
+
+        if isinstance(data, (list, tuple)):
+            return [single_clean(image, initial) for image in data]
+
+        return [single_clean(data, initial)]
 
 class PostForm(forms.ModelForm):
     content = forms.CharField(
@@ -8,6 +25,11 @@ class PostForm(forms.ModelForm):
         required=True,
         strip=True,
         widget=forms.Textarea
+    )
+
+    images = MultipleImageField(
+        required=False,
+        label='画像'
     )
 
     class Meta:

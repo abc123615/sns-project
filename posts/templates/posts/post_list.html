@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>投稿一覧</title>
-    <link rel="stylesheet" href="{% static 'posts/style.css' %}?v=7">
+    <link rel="stylesheet" href="{% static 'posts/style.css' %}?v=8">
 </head>
 <body>
     
@@ -62,18 +62,29 @@
     {% for post in posts %}
 <div class="post-card">
 
-<p>
+<p class="post-author">
     投稿者：
     <a href="{% url 'profile' post.author.username %}" class="post-user">
         ({{ post.author.username }})
     </a>
 </p>
-            <p>
+            <p class="post-content">
                 <a style="white-space: pre-line;" href="{% url 'post_detail' post.pk %}" id="post-detail">
                     {{ post.content }}
                 </a>
             </p>
-    <br>
+
+    {% if post.images.all %}
+    <div class="post-images">
+        {% for photo in post.images.all %}
+            <img src="{{ photo.image.url }}"
+                 class="post-image"
+                 alt="投稿画像"
+                 loading="lazy">
+        {% endfor %}
+    </div>
+    {% endif %}
+
             <p class="f-gray">投稿日：{{ post.created_at }}</p>
 
 <form method="post"

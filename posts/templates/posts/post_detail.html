@@ -5,18 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>投稿詳細</title>
-    <link rel="stylesheet" href="{% static 'posts/style.css' %}?v=7">
+    <link rel="stylesheet" href="{% static 'posts/style.css' %}?v=8">
 </head>
 <body>
     <h1>投稿詳細</h1>
     <!--投稿は色を変更？-->
 <div class="post-card">
 
-    <p>投稿者：
+    <p class="post-author">投稿者：
     <span class="post-user">
         ({{ post.author.username }})</p>
     </span>
-    <p>{{ post.content }}</p>
+    <p class="post-content">{{ post.content }}</p>
+
+    {% if post.images.all %}
+    <div class="post-images">
+        {% for photo in post.images.all %}
+            <img src="{{ photo.image.url }}"
+                 class="post-image"
+                 alt="投稿画像"
+                 loading="lazy">
+        {% endfor %}
+    </div>
+    {% endif %}
+
     <p class="f-gray">投稿日：{{ post.created_at }}</p>
 
 <form method="post" action="{% url 'like_toggle' post.pk %}" class="like-form" style="display: inline;">

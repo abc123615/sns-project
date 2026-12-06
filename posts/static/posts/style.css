@@ -91,3 +91,30 @@ select {
     width: 90%;
     box-sizing: border-box;
 }
+
+.post-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 500px;
+    margin: 10px 0;
+}
+
+.post-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.post-image:only-child {
+    grid-column: 1 / -1;
+}
+
+.post-author {
+    margin-bottom: -10px;
+}
+
+.post-content {
+    margin-top: 0;
+}

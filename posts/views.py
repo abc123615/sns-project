@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from .forms import PostForm, ProfileForm, CommentForm
-from .models import Post, Profile, Comment
+from .models import Post, Profile, Comment, PostImage
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django.http import JsonResponse
@@ -26,13 +26,19 @@ def post_list(request):
 @login_required
 def post_create(request):
     if request.method == 'POST':
-        form = PostForm(request.POST)
+        form = PostForm(request.POST, request.FILES)
 
         if form.is_valid():
             post = form.save(commit=False)
             post.author = request.user
             post.save()
 
+            for image in form.cleaned_data['images']:
+                PostImage.objects.create(
+                    post=post,
+                    image=image
+                )
+                
             return redirect('post_list')
     else:
         form = PostForm()
