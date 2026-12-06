@@ -324,5 +324,27 @@ document.querySelectorAll('.like-form').forEach(form => {
     }
 </script>
 
+<dialog id="image-modal">
+    <button type="button" id="close-modal" aria-label="閉じる">×</button>
+    <img id="modal-image" alt="拡大画像">
+</dialog>
+
+<script>
+    const imageModal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const closeModal = document.getElementById('close-modal');
+
+    document.querySelectorAll('.post-image').forEach(image => {
+        image.addEventListener('click', function () {
+            modalImage.src = image.src;
+            imageModal.showModal();
+        });
+    });
+
+    closeModal.addEventListener('click', function () {
+        imageModal.close();
+    });
+</script>
+
 </body>
 </html>
